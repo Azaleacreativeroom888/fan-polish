@@ -13,6 +13,7 @@
     :root {
       --crimson:    #8B1A1A;
       --crimson-dk: #5C0E0E;
+      --crimson-lt: #B52929;
       --gold:       #C9962A;
       --gold-lt:    #E8BF5A;
       --cream:      #F5EDD8;
@@ -25,13 +26,17 @@
     body {
       font-family: 'Libre Baskerville', serif;
       background: var(--fog);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,150,42,.04) 0, rgba(201,150,42,.04) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(201,150,42,.04) 0, rgba(201,150,42,.04) 1px, transparent 0, transparent 50%);
+      background-size: 28px 28px;
       color: var(--ink);
     }
 
     /* ─── NAV ─── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
+      position: sticky;
+      top: 0;
       z-index: 100;
       background: var(--crimson-dk);
       border-bottom: 2px solid var(--gold);
@@ -40,6 +45,7 @@
       align-items: center;
       justify-content: space-between;
       height: 64px;
+      box-shadow: 0 4px 16px rgba(26,16,8,.25);
     }
     .nav-logo {
       font-family: 'Playfair Display', serif;
@@ -58,31 +64,39 @@
       text-transform: uppercase;
       color: var(--cream-dk);
       text-decoration: none;
-      transition: color 0.2s;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--gold-lt); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-lt);
+      border-color: var(--gold-lt);
+    }
 
     /* ─── PAGE HEADER ─── */
     .page-header {
       background: var(--crimson-dk);
-      padding: 6rem 2rem 3rem;
+      padding: 3rem 2rem 2.5rem;
       text-align: center;
       position: relative;
       overflow: hidden;
+      border-bottom: 3px solid var(--gold);
     }
     .page-header::before {
-      content: '';
+      content: '翻訳 訳 注 翻訳 訳 注 翻訳';
       position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(45deg, transparent, transparent 40px,
-          rgba(201,150,42,0.05) 40px, rgba(201,150,42,0.05) 41px),
-        repeating-linear-gradient(-45deg, transparent, transparent 40px,
-          rgba(201,150,42,0.05) 40px, rgba(201,150,42,0.05) 41px);
+      bottom: -8px; left: 0; right: 0;
+      font-size: 5rem;
+      opacity: .04;
+      letter-spacing: 10px;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      color: var(--cream);
     }
     .page-header h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 900;
       color: var(--cream);
       position: relative;
@@ -90,116 +104,265 @@
     .page-header h1 em { font-style: italic; color: var(--gold-lt); }
     .page-header p {
       font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 300;
       letter-spacing: 0.12em;
       color: rgba(245,237,216,0.6);
-      margin-top: 0.75rem;
-      position: relative;
-    }
-    .ornament {
-      margin-top: 1.5rem;
+      margin-top: 0.6rem;
       position: relative;
     }
 
-    /* ─── CONTAINER ─── */
-    .container {
-      max-width: 720px;
-      margin: 3.5rem auto 5rem;
+    /* ─── LAYOUT ─── */
+    .layout {
+      max-width: 1060px;
+      margin: 3rem auto 5rem;
       padding: 0 1.5rem;
       display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
+      gap: 2.2rem;
+      align-items: flex-start;
     }
+    .main-col { flex: 3; min-width: 0; }
+    .sidebar-col { flex: 1; min-width: 190px; }
 
-    /* ─── ENTRY CARD ─── */
-    .entry-card {
+    /* ─── SIDEBAR ─── */
+    .sidebar-block {
       background: #fff;
       border: 1.5px solid var(--cream-dk);
       border-top: 4px solid var(--crimson);
       box-shadow: 4px 4px 0 var(--cream-dk);
-      overflow: hidden;
-      transition: transform 0.18s, box-shadow 0.18s;
-      animation: fadeUp 0.4s ease both;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      position: sticky;
+      top: 84px;
     }
-    .entry-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--cream-dk);
-    }
-    .entry-card:nth-child(1){animation-delay:0.05s}
-    .entry-card:nth-child(2){animation-delay:0.10s}
-    .entry-card:nth-child(3){animation-delay:0.15s}
-    .entry-card:nth-child(4){animation-delay:0.20s}
-    .entry-card:nth-child(5){animation-delay:0.25s}
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* カードヘッダー */
-    .entry-header {
-      background: var(--cream);
-      border-bottom: 1.5px solid var(--cream-dk);
-      padding: 0.9rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .entry-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--ink);
-      flex: 1;
-      line-height: 1.3;
-    }
-    .entry-tag {
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      background: var(--crimson);
-      color: var(--cream);
-      padding: 0.25rem 0.65rem;
-      white-space: nowrap;
-    }
-
-    /* セクション */
-    .entry-body { padding: 0; }
-
-    .section {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px dashed rgba(139,26,26,0.15);
-    }
-    .section:last-child { border-bottom: none; }
-
-    .section-label {
+    .sidebar-block h3 {
       font-family: 'Josefin Sans', sans-serif;
       font-size: 0.62rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--crimson);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--cream-dk);
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--ink-mid);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 0.4rem;
+      border-bottom: 1px dashed var(--cream-dk);
+      transition: background 0.2s, color 0.2s, padding-left 0.2s;
+    }
+    .sidebar-link:last-child { border-bottom: none; }
+    .sidebar-link::before {
+      content: '▶';
+      font-size: 0.55rem;
+      color: var(--crimson);
+      flex-shrink: 0;
+    }
+    .sidebar-link:hover {
+      background: var(--cream);
+      color: var(--crimson);
+      padding-left: 0.75rem;
     }
 
-    .section p {
-      font-size: 0.88rem;
-      line-height: 1.85;
+    /* ─── NOTE CARD ─── */
+    .note-card {
+      background: #fff;
+      border: 1.5px solid var(--cream-dk);
+      box-shadow: 5px 5px 0 var(--cream-dk);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .note-card:hover {
+      box-shadow: 7px 7px 0 var(--gold);
+      transform: translate(-2px, -2px);
+    }
+
+    /* カードヘッダー */
+    .note-header {
+      background: var(--crimson-dk);
+      color: var(--cream);
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+    .note-number {
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .note-original {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.55;
+      flex: 1;
+    }
+    .note-original small {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.55;
+      font-style: normal;
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    /* 翻訳バンド */
+    .note-translation {
+      background: var(--crimson);
+      color: var(--cream);
+      padding: 0.85rem 1.4rem 0.85rem 3.8rem;
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1.55;
+      border-top: 2px solid var(--crimson-dk);
+      border-bottom: 2px solid var(--crimson-dk);
+      position: relative;
+    }
+    .note-translation::before {
+      content: '🇵🇱';
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      font-style: normal;
+    }
+
+    /* アコーディオンボタン */
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: var(--ink-mid);
+      cursor: pointer;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.7rem 1.4rem;
+      width: 100%;
+      text-align: left;
+      border-top: 1px solid var(--cream-dk);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s;
+    }
+    .toggle-btn:hover { background: var(--cream); }
+    .toggle-btn .arrow {
+      font-size: 0.65rem;
+      margin-left: auto;
+      color: var(--crimson);
+    }
+
+    /* ブレークダウン本文 */
+    .note-body { display: none; padding: 1.25rem 1.4rem; }
+    .note-body.open { display: block; }
+
+    .breakdown-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--cream-dk);
+    }
+
+    /* 単語行 */
+    .word-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0.4rem 1.2rem;
+      margin-bottom: 0.8rem;
+      align-items: start;
+    }
+    .word-row + .word-row {
+      border-top: 1px dashed var(--cream-dk);
+      padding-top: 0.8rem;
+    }
+    .word-key {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--crimson);
+      line-height: 1.4;
+      padding-top: 2px;
+    }
+    .word-val {
+      font-size: 0.86rem;
+      line-height: 1.75;
       color: var(--ink-mid);
     }
-    .section p + p { margin-top: 0.5rem; }
-    .section p strong { color: var(--crimson); font-weight: 700; }
-
-    /* メモセクション */
-    .section.memo {
-      background: #fdf7ee;
-      border-left: 3px solid var(--gold);
+    .word-val .jp-ref {
+      font-style: italic;
+      opacity: 0.6;
+      font-size: 0.8rem;
     }
-    .section.memo .section-label { color: var(--gold); }
-    .section.memo p { font-size: 0.83rem; color: #5a3c1a; }
+    .word-val .tag {
+      display: inline-block;
+      background: var(--cream-dk);
+      color: var(--ink-mid);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1px 7px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* メモ行（判断メモ） */
+    .memo-row {
+      margin-top: 1rem;
+      background: var(--fog);
+      border-left: 3px solid var(--gold);
+      padding: 0.75rem 1rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-mid);
+      letter-spacing: 0.03em;
+    }
+    .memo-label {
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .revealed { opacity: 1; transform: none; }
 
     /* ─── FOOTER ─── */
     footer {
@@ -210,11 +373,14 @@
       font-family: 'Josefin Sans', sans-serif;
       font-size: 0.65rem;
       letter-spacing: 0.1em;
+      border-top: 3px solid var(--gold);
     }
     footer a { color: var(--gold-lt); text-decoration: none; }
 
-    @media (max-width: 500px) {
-      .entry-header { flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .sidebar-block { position: static; }
+      .word-row { grid-template-columns: 1fr; gap: 0.2rem; }
       nav { padding: 0 1rem; }
       .nav-links { gap: 1rem; }
     }
@@ -228,131 +394,236 @@
     <li><a href="gallery.html">Galeria</a></li>
     <li><a href="translation.html" class="active">Tłumaczenia</a></li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="contact.html">Kontakt</a></li>
+    <li><a href="about.html">Kontakt</a></li>
   </ul>
 </nav>
 
 <div class="page-header">
   <h1>Dziennik <em>tłumaczeń</em></h1>
-  <p>Notatki z pracy nad przekładem — słowa, decyzje, wątpliwości.</p>
-  <div class="ornament">
-    <svg viewBox="0 0 400 20" xmlns="http://www.w3.org/2000/svg" height="20" style="width:100%;max-width:400px;opacity:0.6">
-      <line x1="0" y1="10" x2="170" y2="10" stroke="#C9962A" stroke-width="0.5"/>
-      <circle cx="190" cy="10" r="3" fill="#C9962A"/>
-      <circle cx="200" cy="10" r="6" fill="none" stroke="#C9962A" stroke-width="1"/>
-      <circle cx="210" cy="10" r="3" fill="#C9962A"/>
-      <line x1="230" y1="10" x2="400" y2="10" stroke="#C9962A" stroke-width="0.5"/>
-    </svg>
-  </div>
+  <p>Oryginał → Przekład polski + Analiza słów i decyzji</p>
 </div>
 
-<div class="container">
+<div class="layout">
 
-  <div class="entry-card">
-    <div class="entry-header">
-      <h2>„Jak to przetłumaczyć?" — problem z ドキドキ</h2>
-      <span class="entry-tag">Przekład</span>
-    </div>
-    <div class="entry-body">
-      <div class="section">
-        <div class="section-label">Oryginał (japoński)</div>
-        <p>ドキドキする — onomatopeja oznaczająca bicie serca, podniecenie, nieśmiałe oczekiwanie.</p>
-      </div>
-      <div class="section">
-        <div class="section-label">Propozycja tłumaczenia</div>
-        <p>„Serce mi wali." / „Serce mi podskakuje." / „Czuję, jak serce mi drży."</p>
-      </div>
-      <div class="section memo">
-        <div class="section-label">📝 Notatka</div>
-        <p>Żadna z opcji nie oddaje lekkości i pozytywnego zabarwienia oryginału. <strong>„Drżenie serca"</strong> brzmi zbyt dramatycznie po polsku. Rozważam zostawienie emocji w warstwie graficznej — bez przekładu słownego.</p>
-      </div>
-    </div>
-  </div>
+  <!-- ─── MAIN ─── -->
+  <div class="main-col">
 
-  <div class="entry-card">
-    <div class="entry-header">
-      <h2>「even when」— oś zdania</h2>
-      <span class="entry-tag">Przekład</span>
+    <!-- KARTA ★ -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">★</div>
+        <div class="note-original">
+          「私の人生は、その瞬間から始まったような気がする。」
+          <small>Przekład literacki / powieść</small>
+        </div>
+      </div>
+      <div class="note-translation">
+        Mam wrażenie, że moje życie zaczęło się właśnie w tamtej chwili.
+      </div>
+      <button class="toggle-btn" onclick="toggleNote(this)">
+        <span>🔍 Analiza słów i decyzji tłumaczeniowych</span><span class="arrow">▼</span>
+      </button>
+      <div class="note-body">
+        <div class="breakdown-title">Analiza słów</div>
+        <div class="word-row">
+          <div class="word-key">Mam wrażenie, że</div>
+          <div class="word-val">
+            Odpowiednik 「〜ような気がする」 — „mieć wrażenie, że…"<br>
+            <span class="jp-ref">Bardziej naturalne niż dosłowne „wydaje mi się, że"</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">zaczęło się</div>
+          <div class="word-val">
+            Aspekt dokonany czasownika <em>zaczynać się</em>.<span class="tag">aspekt dokonany</span><br>
+            <span class="jp-ref">始まった — czynność zakończona, nieodwracalna</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">właśnie w tamtej chwili</div>
+          <div class="word-val">
+            「その瞬間」= tamta chwila. Dodanie <em>właśnie</em> wzmacnia poetyckość zdania.
+          </div>
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">📝 Notatka</span>
+          Dosłowne „czuję, że moje życie zaczęło się od tej chwili" brzmi po polsku zbyt niezgrabnie. Formuła <strong>„Mam wrażenie, że"</strong> lepiej oddaje subiektywny, nostalgiczny ton oryginału.
+        </div>
+      </div>
     </div>
-    <div class="entry-body">
-      <div class="section">
-        <div class="section-label">Oryginał</div>
-        <p>The protagonist kept drawing, even when no one believed in her story.</p>
-      </div>
-      <div class="section">
-        <div class="section-label">Tłumaczenie (po poprawce)</div>
-        <p>Bohaterka rysowała dalej, nawet gdy nikt nie wierzył w jej historię.</p>
-      </div>
-      <div class="section memo">
-        <div class="section-label">📝 Notatka</div>
-        <p><strong>„even when"</strong> to oś całego zdania — kontrast między wytrwałością a brakiem wsparcia. Po polsku „nawet gdy" dobrze przenosi ten ciężar. Pierwotnie napisałam „mimo że nikt nie wierzył", ale „nawet gdy" jest bliższe rytmowi oryginału.</p>
-      </div>
-    </div>
-  </div>
 
-  <div class="entry-card">
-    <div class="entry-header">
-      <h2>stigma — piętno czy stygmat?</h2>
-      <span class="entry-tag">Słowo</span>
-    </div>
-    <div class="entry-body">
-      <div class="section">
-        <div class="section-label">Definicja</div>
-        <p><em>Stigma</em> — społeczne naznaczenie, negatywna etykieta przypisywana osobie lub grupie.</p>
-        <p>Przykład: <em>the stigma around mental illness</em> — piętno związane z chorobą psychiczną.</p>
+    <!-- KARTA 1 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">1</div>
+        <div class="note-original">
+          「よし！河童を捕まえて一攫千金目指すぞ！」
+          <small>Dialog / manga</small>
+        </div>
       </div>
-      <div class="section memo">
-        <div class="section-label">📝 Notatka</div>
-        <p>„Stygmat" brzmi bardziej literacko i religijnie. „Piętno" — bardziej codziennie i społecznie. W przekładzie tekstów komiksowych preferuję <strong>„piętno"</strong>, chyba że kontekst jest wyraźnie metaforyczny.</p>
+      <div class="note-translation">
+        Dobra! Złapię kappę i stanę się bogaty raz-dwa!
+      </div>
+      <button class="toggle-btn" onclick="toggleNote(this)">
+        <span>🔍 Analiza słów i decyzji tłumaczeniowych</span><span class="arrow">▼</span>
+      </button>
+      <div class="note-body">
+        <div class="breakdown-title">Analiza słów</div>
+        <div class="word-row">
+          <div class="word-key">Dobra!</div>
+          <div class="word-val">
+            Odpowiednik 「よし！」 — okrzyk wyrażający gotowość lub determinację.
+            <span class="jp-ref">Odpowiednik ang. „Alright!" / „Right then!"</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">Złapię</div>
+          <div class="word-val">
+            Czas przyszły aspektu dokonanego.<span class="tag">aspekt dokonany</span><br>
+            <span class="jp-ref">捕まえる → złapać → złapię</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">kappę</div>
+          <div class="word-val">
+            Biernik (cel.dop.) od <em>kappa</em> — zostawiam bez tłumaczenia jako nazwa własna z kultury japońskiej.
+            <span class="jp-ref">Przy razie pierwszego użycia można dodać przypis.</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">raz-dwa</div>
+          <div class="word-val">
+            Odpowiednik 「一攫千金」w naturalnym polskim idiomie. Inne opcje: <em>w jednej chwili</em>, <em>błyskawicznie</em>.
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="entry-card">
-    <div class="entry-header">
-      <h2>„moment to moment" — chwila po chwili</h2>
-      <span class="entry-tag">Przekład</span>
+    <!-- KARTA 2 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">2</div>
+        <div class="note-original">
+          ドキドキする
+          <small>Onomatopeja / emocja</small>
+        </div>
+      </div>
+      <div class="note-translation">
+        Serce mi wali. / Czuję, jak serce mi drży.
+      </div>
+      <button class="toggle-btn" onclick="toggleNote(this)">
+        <span>🔍 Analiza słów i decyzji tłumaczeniowych</span><span class="arrow">▼</span>
+      </button>
+      <div class="note-body">
+        <div class="breakdown-title">Analiza słów</div>
+        <div class="word-row">
+          <div class="word-key">ドキドキ</div>
+          <div class="word-val">
+            Onomatopeja bicia serca — lekka, pozytywna, rozkochana lub podniecona.<span class="tag">onomatopeja</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">serce mi wali</div>
+          <div class="word-val">
+            Potoczny idiom, naturalny w dialogu. Oddaje fizyczny aspekt emocji.
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">serce mi drży</div>
+          <div class="word-val">
+            Bardziej poetyckie, pasuje do narracji lub monologu wewnętrznego.
+          </div>
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">📝 Notatka</span>
+          Żadne polskie słowo nie oddaje w pełni lekkości ドキドキ. <strong>W wielu przypadkach lepiej zostawić emocję w warstwie graficznej</strong> i nie przekładać onomatopei dosłownie.
+        </div>
+      </div>
     </div>
-    <div class="entry-body">
-      <div class="section">
-        <div class="section-label">Oryginał</div>
-        <p>Time. How it passes, from moment to moment.</p>
-      </div>
-      <div class="section">
-        <div class="section-label">Tłumaczenie (po poprawce)</div>
-        <p>Czas. Jak przemija — z chwili w chwilę.</p>
-      </div>
-      <div class="section memo">
-        <div class="section-label">📝 Notatka</div>
-        <p>Pierwotna wersja: „z sekundy na sekundę" — za techniczne. „Z chwili w chwilę" oddaje poetyckość oryginału i pasuje do tonu narracji. <strong>„Moment"</strong> w tym kontekście to odcinek czasu, nie mgnienie.</p>
-      </div>
-    </div>
-  </div>
 
-  <div class="entry-card">
-    <div class="entry-header">
-      <h2>pseudo-famous — półsławny?</h2>
-      <span class="entry-tag">Słowo</span>
-    </div>
-    <div class="entry-body">
-      <div class="section">
-        <div class="section-label">Oryginał (angielski)</div>
-        <p><em>pseudo-famous</em> — znany, ale jakby nie do końca; sławny w wąskim kręgu lub tylko w internecie.</p>
+    <!-- KARTA 3 -->
+    <div class="note-card reveal">
+      <div class="note-header">
+        <div class="note-number">3</div>
+        <div class="note-original">
+          The protagonist kept drawing, even when no one believed in her story.
+          <small>Przekład z angielskiego / proza</small>
+        </div>
       </div>
-      <div class="section memo">
-        <div class="section-label">📝 Notatka</div>
-        <p>Po polsku nie ma zgrabnego odpowiednika. „Półsławny" brzmi niezgrabnie. Na razie używam <strong>„internetowo znany"</strong> lub opisowo: „znany w pewnych kręgach". Zostaje jako otwarte pytanie.</p>
+      <div class="note-translation">
+        Bohaterka rysowała dalej, nawet gdy nikt nie wierzył w jej historię.
+      </div>
+      <button class="toggle-btn" onclick="toggleNote(this)">
+        <span>🔍 Analiza słów i decyzji tłumaczeniowych</span><span class="arrow">▼</span>
+      </button>
+      <div class="note-body">
+        <div class="breakdown-title">Analiza słów</div>
+        <div class="word-row">
+          <div class="word-key">nawet gdy</div>
+          <div class="word-val">
+            Oś zdania — <em>even when</em>. Kontrast: wytrwałość mimo braku wsparcia.<span class="tag">spójnik przeciwst.</span><br>
+            <span class="jp-ref">Wersja „mimo że" jest poprawna, ale mniej rytmiczna.</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">rysowała dalej</div>
+          <div class="word-val">
+            <em>kept drawing</em> — aspekt niedokonany, czynność trwająca.
+            <span class="tag">aspekt niedokonany</span>
+          </div>
+        </div>
+        <div class="word-row">
+          <div class="word-key">nie wierzył w</div>
+          <div class="word-val">
+            <em>believed in</em> = „wierzyć w coś" (ang. phrasal verb → pol. zwrot z przyimkiem).
+          </div>
+        </div>
+        <div class="memo-row">
+          <span class="memo-label">📝 Notatka</span>
+          Pierwotna wersja: „mimo że nikt jej nie wierzył" — mniej rytmiczna. <strong>„nawet gdy"</strong> zachowuje silniejszy kontrast i bliżej odpowiada oryginałowi.
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- エントリー追加はここにコピペで -->
+    <!-- 追加カードはここにコピペ -->
 
-</div>
+  </div><!-- /main-col -->
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar-col">
+    <div class="sidebar-block">
+      <h3>カテゴリー</h3>
+      <a class="sidebar-link" href="#">文法ノート</a>
+      <a class="sidebar-link" href="#">小説翻訳</a>
+      <a class="sidebar-link" href="#">勉強のひとことブログ</a>
+      <a class="sidebar-link" href="#">辞書</a>
+    </div>
+    <div class="sidebar-block">
+      <h3>最近の記事</h3>
+      <a class="sidebar-link" href="#">ドキドキ — bicie serca</a>
+      <a class="sidebar-link" href="#">even when — nawet gdy</a>
+      <a class="sidebar-link" href="#">一攫千金 — raz-dwa</a>
+    </div>
+  </aside>
+
+</div><!-- /layout -->
 
 <footer>
   <p>© 2025 <a href="index.html">Komiksowy Świat</a> — Wszelkie tłumaczenia są dziełem własnym.</p>
 </footer>
+
+<script>
+  function toggleNote(btn) {
+    const body = btn.nextElementSibling;
+    body.classList.toggle('open');
+    btn.querySelector('.arrow').textContent = body.classList.contains('open') ? '▲' : '▼';
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
