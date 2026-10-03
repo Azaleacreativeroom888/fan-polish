@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文法ノート — Komiksowy Świat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --crimson:    #8B1A1A;
+      --crimson-dk: #5C0E0E;
+      --gold:       #C9962A;
+      --gold-lt:    #E8BF5A;
+      --cream:      #F5EDD8;
+      --cream-dk:   #E8D9B8;
+      --ink:        #1A1008;
+      --ink-mid:    #3A2A18;
+      --fog:        #F9F4EB;
+    }
+
+    body {
+      font-family: 'Libre Baskerville', serif;
+      background: var(--fog);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,150,42,.04) 0, rgba(201,150,42,.04) 1px, transparent 0, transparent 50%),
+        repeating-linear-gradient(-45deg, rgba(201,150,42,.04) 0, rgba(201,150,42,.04) 1px, transparent 0, transparent 50%);
+      background-size: 28px 28px;
+      color: var(--ink);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0; z-index: 100;
+      background: var(--crimson-dk);
+      border-bottom: 2px solid var(--gold);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 4px 16px rgba(26,16,8,.25);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--cream); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold-lt); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cream-dk); text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-lt); border-color: var(--gold-lt);
+    }
+
+    /* ─── PAGE HEADER ─── */
+    .page-header {
+      background: var(--crimson-dk);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+    .page-header::before {
+      content: '文法 文法 文法 文法 文法 文法 文法 文法';
+      position: absolute; bottom: -8px; left: 0; right: 0;
+      font-size: 5rem; opacity: .04; letter-spacing: 10px;
+      line-height: 1; white-space: nowrap; overflow: hidden;
+      color: var(--cream);
+    }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+      color: var(--cream); position: relative;
+    }
+    .page-header h1 em { font-style: italic; color: var(--gold-lt); }
+    .page-header p {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 300;
+      letter-spacing: 0.12em;
+      color: rgba(245,237,216,0.6);
+      margin-top: 0.6rem; position: relative;
+    }
+
+    /* ─── LAYOUT ─── */
+    .layout {
+      max-width: 1060px;
+      margin: 3rem auto 5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+    .main-col { flex: 3; min-width: 0; }
+
+    /* ─── TOC SIDEBAR ─── */
+    .toc {
+      flex: 1; min-width: 180px;
+      position: sticky; top: 84px;
+    }
+    .toc-inner {
+      background: #fff;
+      border: 1.5px solid var(--cream-dk);
+      border-top: 4px solid var(--crimson);
+      box-shadow: 4px 4px 0 var(--cream-dk);
+      padding: 1.2rem;
+    }
+    .toc-inner h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 0.8rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--cream-dk);
+    }
+    .toc-inner a {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--ink-mid); text-decoration: none;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px dashed var(--cream-dk);
+      transition: background 0.2s, color 0.2s, padding-left 0.2s;
+    }
+    .toc-inner a:last-child { border-bottom: none; }
+    .toc-inner a::before { content: '▶'; font-size: 0.55rem; color: var(--crimson); flex-shrink: 0; }
+    .toc-inner a:hover { background: var(--cream); color: var(--crimson); padding-left: 0.7rem; }
+
+    /* ─── BACK LINK ─── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--crimson); text-decoration: none; font-weight: 700;
+      font-size: 0.88rem; margin-bottom: 2rem; padding-bottom: 2px;
+      border-bottom: 2px solid transparent; transition: border-color 0.2s;
+      font-family: 'Josefin Sans', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .back-link:hover { border-color: var(--crimson); }
+
+    /* ─── SECTION ─── */
+    .grammar-section { margin-bottom: 3rem; }
+
+    .section-heading {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.4rem; padding-bottom: 0.7rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .section-num {
+      background: var(--crimson);
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 var(--crimson-dk);
+    }
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; color: var(--ink); line-height: 1.2;
+    }
+    .section-heading .section-sub {
+      font-size: 0.82rem; color: var(--gold);
+      font-style: italic; display: block; margin-top: 2px;
+      font-family: 'Libre Baskerville', serif;
+    }
+
+    /* ─── RULE CARD ─── */
+    .rule-card {
+      background: #fff;
+      border: 1.5px solid var(--cream-dk);
+      box-shadow: 4px 4px 0 var(--cream-dk);
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+    .rule-title {
+      background: var(--crimson-dk);
+      color: var(--cream);
+      padding: 0.65rem 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem; font-weight: 700;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .rule-title .tag {
+      background: var(--gold); color: var(--ink);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 2px 8px; margin-left: auto; flex-shrink: 0;
+    }
+    .rule-body {
+      padding: 1rem 1.2rem;
+      font-size: 0.88rem; line-height: 1.8;
+    }
+    .rule-body p { margin-bottom: 0.6rem; }
+    .rule-body p:last-child { margin-bottom: 0; }
+
+    /* ─── CONJUGATION TABLE ─── */
+    .conj-table {
+      width: 100%; border-collapse: collapse;
+      margin: 0.8rem 0; font-size: 0.86rem;
+    }
+    .conj-table th {
+      background: var(--crimson-dk); color: var(--gold-lt);
+      padding: 6px 12px; text-align: left;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .conj-table td {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--cream-dk);
+      vertical-align: top;
+    }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table tr:nth-child(even) td { background: var(--cream); }
+    .conj-table .pl { font-style: italic; color: var(--crimson); font-weight: 700; }
+    .conj-table .jp { color: var(--ink-mid); font-size: 0.83rem; }
+
+    /* ─── EXAMPLE ─── */
+    .example {
+      background: var(--cream);
+      border-left: 4px solid var(--crimson);
+      padding: 0.7rem 1rem;
+      margin: 0.6rem 0;
+      font-size: 0.88rem;
+    }
+    .example .ex-pl { font-style: italic; color: var(--ink); font-weight: 700; }
+    .example .ex-jp { color: var(--ink-mid); font-size: 0.83rem; margin-top: 2px; }
+
+    /* ─── POINT ─── */
+    .point {
+      background: #fdf7ee;
+      border: 1.5px solid var(--gold);
+      padding: 0.7rem 1rem;
+      margin: 0.6rem 0;
+      font-size: 0.85rem; line-height: 1.75;
+      border-left: 4px solid var(--gold);
+    }
+    .point::before { content: '💡 '; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink); color: var(--cream-dk);
+      text-align: center; padding: 2rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      border-top: 3px solid var(--gold);
+    }
+    footer a { color: var(--gold-lt); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; }
+      .toc { position: static; width: 100%; min-width: unset; }
+      .conj-table { font-size: 0.78rem; }
+      .conj-table th, .conj-table td { padding: 5px 8px; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Komiks<span>owy</span> Świat</a>
+  <ul class="nav-links">
+    <li><a href="gallery.html">Galeria</a></li>
+    <li><a href="translation.html" class="active">Tłumaczenia</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">Kontakt</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>📚 文法ノート</h1>
+  <p>Gramatyka Polska — ポーランド語文法リファレンス</p>
+</div>
+
+<div class="layout">
+
+  <!-- ─── MAIN ─── -->
+  <div class="main-col">
+
+    <a class="back-link" href="translation.html">← 翻訳ログに戻る</a>
+
+    <!-- § 1 名詞の格変化 -->
+    <section class="grammar-section" id="przypadki">
+      <div class="section-heading">
+        <div class="section-num">1</div>
+        <h2>格変化<span class="section-sub">Przypadki — 7つの格</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">ポーランド語の7格 <span class="tag">deklinacja</span></div>
+        <div class="rule-body">
+          <p>ポーランド語には7つの格がある。名詞・形容詞・代名詞がすべて変化する。</p>
+          <table class="conj-table">
+            <tr><th>格</th><th>名称</th><th>主な用法</th><th class="pl">例（pies / 犬）</th></tr>
+            <tr><td>1格</td><td>Mianownik</td><td>主語</td><td class="pl">pies</td></tr>
+            <tr><td>2格</td><td>Dopełniacz</td><td>所有・否定文の目的語</td><td class="pl">psa</td></tr>
+            <tr><td>3格</td><td>Celownik</td><td>間接目的語（〜に）</td><td class="pl">psu</td></tr>
+            <tr><td>4格</td><td>Biernik</td><td>直接目的語</td><td class="pl">psa</td></tr>
+            <tr><td>5格</td><td>Narzędnik</td><td>手段・〜と一緒に</td><td class="pl">psem</td></tr>
+            <tr><td>6格</td><td>Miejscownik</td><td>場所（前置詞とセット）</td><td class="pl">psie</td></tr>
+            <tr><td>7格</td><td>Wołacz</td><td>呼びかけ</td><td class="pl">psie!</td></tr>
+          </table>
+          <div class="point">翻訳で最もよく使うのは1格（主語）・2格（所有・否定）・4格（目的語）。まずこの3つを優先して覚える。</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">2格（Dopełniacz）の使い方 <span class="tag">ważny!</span></div>
+        <div class="rule-body">
+          <p>否定文では4格ではなく<strong>2格</strong>を使う。翻訳でミスしやすいポイント。</p>
+          <div class="example">
+            <div class="ex-pl">Mam psa. → Nie mam psa.</div>
+            <div class="ex-jp">犬を飼っている。→ 犬を飼っていない。（psaは2格）</div>
+          </div>
+          <div class="example">
+            <div class="ex-pl">Nikt nie wierzył w jej historię.</div>
+            <div class="ex-jp">誰も彼女の話を信じなかった。（historięは4格、historiéは4格形）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 2 動詞のアスペクト -->
+    <section class="grammar-section" id="aspekt">
+      <div class="section-heading">
+        <div class="section-num">2</div>
+        <h2>アスペクト<span class="section-sub">Aspekt — 完了・不完了</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">完了形 vs 不完了形 <span class="tag">kluczowy</span></div>
+        <div class="rule-body">
+          <p>ポーランド語の動詞には<strong>完了形（dokonany）</strong>と<strong>不完了形（niedokonany）</strong>がある。翻訳で最重要の概念。</p>
+          <table class="conj-table">
+            <tr><th></th><th>不完了形（進行中・習慣）</th><th>完了形（完了・結果）</th></tr>
+            <tr><td class="jp">書く</td><td class="pl">pisać</td><td class="pl">napisać</td></tr>
+            <tr><td class="jp">読む</td><td class="jp">czytać</td><td class="pl">przeczytać</td></tr>
+            <tr><td class="jp">描く</td><td class="jp">rysować</td><td class="pl">narysować</td></tr>
+            <tr><td class="jp">始まる</td><td class="jp">zaczynać się</td><td class="pl">zacząć się</td></tr>
+          </table>
+          <div class="example">
+            <div class="ex-pl">Bohaterka rysowała dalej.（不完了・継続）</div>
+            <div class="ex-jp">主人公はずっと描き続けた。</div>
+          </div>
+          <div class="example">
+            <div class="ex-pl">Skończyłam rozdział.（完了・終わった）</div>
+            <div class="ex-jp">章を書き終えた。</div>
+          </div>
+          <div class="point">英語の "kept drawing"（継続）→ 不完了形。"finished drawing"（完了）→ 完了形。アスペクトを間違えると意味が大きく変わる。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 3 過去形 -->
+    <section class="grammar-section" id="przeszly">
+      <div class="section-heading">
+        <div class="section-num">3</div>
+        <h2>過去形<span class="section-sub">Czas przeszły</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">過去形の作り方 <span class="tag">-ł / -ła / -ło / -li / -ły</span></div>
+        <div class="rule-body">
+          <p>語幹に性・数に応じた語尾をつける。主語の性別によって形が変わる。</p>
+          <table class="conj-table">
+            <tr><th>人称</th><th>男性</th><th>女性</th><th class="jp">例（czytać）</th></tr>
+            <tr><td>ja（私）</td><td class="pl">czytałem</td><td class="pl">czytałam</td><td class="jp">私は読んでいた</td></tr>
+            <tr><td>ty（あなた）</td><td class="pl">czytałeś</td><td class="pl">czytałaś</td><td class="jp">あなたは読んでいた</td></tr>
+            <tr><td>on/ona（彼/彼女）</td><td class="pl">czytał</td><td class="pl">czytała</td><td class="jp">彼女は読んでいた</td></tr>
+            <tr><td>my（私たち）</td><td class="pl">czytaliśmy</td><td class="pl">czytałyśmy</td><td class="jp">私たちは読んでいた</td></tr>
+            <tr><td>oni/one（彼ら/彼女ら）</td><td class="pl">czytali</td><td class="pl">czytały</td><td class="jp">彼らは読んでいた</td></tr>
+          </table>
+          <div class="point">翻訳日記でよく書く「書いた（女性話者）」＝ <em>napisałam</em>。自分が女性の場合は -am / -aś / -ała を使う。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 4 未来形 -->
+    <section class="grammar-section" id="przyszly">
+      <div class="section-heading">
+        <div class="section-num">4</div>
+        <h2>未来形<span class="section-sub">Czas przyszły</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">完了形の現在 ＝ 未来の意味 <span class="tag">futurum</span></div>
+        <div class="rule-body">
+          <p>完了形動詞を現在形に活用すると<strong>未来の意味</strong>になる（ポーランド語の特徴）。</p>
+          <div class="example">
+            <div class="ex-pl">Złapię kappę i stanę się bogaty!</div>
+            <div class="ex-jp">河童を捕まえて金持ちになるぞ！（złapię = złapać の1人称単数現在）</div>
+          </div>
+          <div class="example">
+            <div class="ex-pl">Jutro zaczynam szkice.</div>
+            <div class="ex-jp">明日スケッチを始める。（現在形で未来を表す）</div>
+          </div>
+          <div class="point">不完了形の未来は <em>będę + 不定詞</em> または <em>będę + 過去分詞</em> で作る。<br>例：<em>Będę rysować.</em>（描き続けるだろう）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 5 前置詞と格 -->
+    <section class="grammar-section" id="przyimki">
+      <div class="section-heading">
+        <div class="section-num">5</div>
+        <h2>前置詞と格<span class="section-sub">Przyimki — セットで覚える</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">重要な前置詞と対応する格 <span class="tag">przyimki</span></div>
+        <div class="rule-body">
+          <table class="conj-table">
+            <tr><th>前置詞</th><th class="jp">意味</th><th>格</th><th>例</th></tr>
+            <tr><td class="pl">w</td><td class="jp">〜の中に</td><td>6格</td><td class="pl">w historii（物語の中で）</td></tr>
+            <tr><td class="pl">do</td><td class="jp">〜へ・〜まで</td><td>2格</td><td class="pl">do końca（最後まで）</td></tr>
+            <tr><td class="pl">z</td><td class="jp">〜から・〜と一緒に</td><td>2格 / 5格</td><td class="pl">z miłości（愛から）</td></tr>
+            <tr><td class="pl">na</td><td class="jp">〜の上に・〜に向けて</td><td>4格 / 6格</td><td class="pl">na stronie（ページに）</td></tr>
+            <tr><td class="pl">przez</td><td class="jp">〜を通して・〜のせいで</td><td>4格</td><td class="pl">przez chwilę（しばらくの間）</td></tr>
+            <tr><td class="pl">dla</td><td class="jp">〜のために</td><td>2格</td><td class="pl">dla czytelnika（読者のために）</td></tr>
+          </table>
+          <div class="point"><em>wierzyć w coś</em>（〜を信じる）は <em>w</em> ＋ 4格。英語の "believe in" に対応するが、格変化に注意。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 6 比較級・最上級 -->
+    <section class="grammar-section" id="stopniowanie">
+      <div class="section-heading">
+        <div class="section-num">6</div>
+        <h2>比較級・最上級<span class="section-sub">Stopniowanie przymiotników</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">比較の作り方 <span class="tag">-szy / naj-</span></div>
+        <div class="rule-body">
+          <table class="conj-table">
+            <tr><th>原級</th><th class="jp">意味</th><th>比較級</th><th>最上級</th></tr>
+            <tr><td class="pl">dobry</td><td class="jp">良い</td><td class="pl">lepszy</td><td class="pl">najlepszy</td></tr>
+            <tr><td class="pl">zły</td><td class="jp">悪い</td><td class="pl">gorszy</td><td class="pl">najgorszy</td></tr>
+            <tr><td class="pl">duży</td><td class="jp">大きい</td><td class="pl">większy</td><td class="pl">największy</td></tr>
+            <tr><td class="pl">mały</td><td class="jp">小さい</td><td class="pl">mniejszy</td><td class="pl">najmniejszy</td></tr>
+            <tr><td class="pl">piękny</td><td class="jp">美しい</td><td class="pl">piękniejszy</td><td class="pl">najpiękniejszy</td></tr>
+          </table>
+          <div class="example">
+            <div class="ex-pl">Kreski wychodzą zdecydowanie czystsze.</div>
+            <div class="ex-jp">線がずっときれいに出る。（czystsze = czysty の比較級）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 新しいセクションはここに追加 -->
+
+  </div><!-- /main-col -->
+
+  <!-- ─── TOC SIDEBAR ─── -->
+  <nav class="toc" aria-label="目次">
+    <div class="toc-inner">
+      <h3>📂 目次</h3>
+      <a href="#przypadki">格変化</a>
+      <a href="#aspekt">アスペクト</a>
+      <a href="#przeszly">過去形</a>
+      <a href="#przyszly">未来形</a>
+      <a href="#przyimki">前置詞と格</a>
+      <a href="#stopniowanie">比較級・最上級</a>
+    </div>
+  </nav>
+
+</div><!-- /layout -->
+
+<footer>
+  <p>© 2025 <a href="index.html">Komiksowy Świat</a></p>
+</footer>
+
+<script>
+  document.querySelectorAll('.toc-inner a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
